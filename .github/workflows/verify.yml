@@ -1,0 +1,43 @@
+name: Verify simulator on Linux
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install from the deployment manifest
+        run: |
+          python -m pip install --only-binary=:all: -r requirements.txt
+          python -m pip check
+      - name: Test calculations, controls, visuals and session isolation
+        run: python -m unittest discover -s tests -v
+      - name: Check the headless Streamlit server
+        shell: bash
+        run: |
+          set -eu
+          python -m streamlit run app.py --server.headless=true --server.port=8501 --server.address=127.0.0.1 &
+          pid=$!
+          trap 'kill "$pid" || true' EXIT
+          for attempt in {1..45}; do
+            if curl -fsS http://127.0.0.1:8501/_stcore/health | grep -qx 'ok'; then
+              curl -fsS http://127.0.0.1:8501/ > /dev/null
+              exit 0
+            fi
+            sleep 1
+          done
+          exit 1
