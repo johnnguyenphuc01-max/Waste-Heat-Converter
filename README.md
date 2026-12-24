@@ -2,6 +2,8 @@
 
 **Leapshot Challenge 2026 · Industrial Waste Heat Converter**
 
+[Open the interactive simulator](https://waste-heat-converter.streamlit.app/) in your browser. No installation or sign-in is required.
+
 CP201 selects how much of a limited heat supply goes to the community hall and how much goes to the factory power cycle. Change the exhaust conditions or demand, then watch the valve states, power balance and unmet loads update together.
 
 This is an interactive, steady-state engineering concept. All readings and operating limits are simulated. The software has no sensor connection or equipment control interface.
@@ -10,7 +12,9 @@ This is an interactive, steady-state engineering concept. All readings and opera
 
 This repository is the complete application. The entry point is `app.py` on `main`. Use Python 3.13 in **Advanced settings**. Community Cloud supplies the address and port. There are no secrets, external APIs, database connections or Blender dependencies.
 
-See [Deployment and access checks](DEPLOYMENT.md) for the publishing steps and [Model and control method](METHODOLOGY.md) for the equations, assumed limits and worked example. Once deployed, visitors only need the public app link and a modern browser. Each new browser session starts in **Normal operation**.
+Each session starts in **Normal operation**. Choose **Low waste heat** to see the power branch close as the primary return temperature falls below its simulated limit. Switch back to **Normal operation** to restore the initial conditions.
+
+See [Deployment and access checks](DEPLOYMENT.md) for the publishing steps and [Model and control method](METHODOLOGY.md) for the equations, assumed limits and worked example.
 
 ## Run locally
 

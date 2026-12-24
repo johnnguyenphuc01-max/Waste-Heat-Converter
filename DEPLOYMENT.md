@@ -1,5 +1,7 @@
 # Publish and verify the simulator
 
+Share [waste-heat-converter.streamlit.app](https://waste-heat-converter.streamlit.app/) with teammates and judges. The public app runs from `main`. The setup steps below are for maintainers who need to reproduce the deployment.
+
 ## Before deployment
 
 Use the root of this repository. The complete app is in the small tracked source files, CSS and Streamlit configuration. Python generates the process drawing and its animation. It has no external asset directory, local database or dependency on CAD software. Inputs, exported data and example results are simulated.
@@ -22,7 +24,7 @@ Choose **Create app** and select the option to deploy from GitHub. Enter these s
 | Main file path | `app.py` |
 | Advanced settings → Python version | `3.13` |
 | Secrets | Leave blank |
-| App URL | Pick an available subdomain or use the one assigned by Streamlit |
+| App URL | `waste-heat-converter.streamlit.app` for this deployment. Use a different available subdomain for a separate copy. |
 
 Select **Deploy**. Wait for the dashboard to load. A build error is easiest to diagnose in the deployment logs. Check Python 3.13, the pinned requirements and the exact lowercase filename first. See the [deployment guide](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy) and [dependency guide](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/app-dependencies).
 
